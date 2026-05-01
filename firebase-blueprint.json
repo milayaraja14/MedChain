@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and roles.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "pharmacist", "admin", "regional_manager", "senior_leadership", "delivery_partner"] },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "role"]
+    },
+    "Medicine": {
+      "title": "Medicine",
+      "description": "Medicine product details.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "brand": { "type": "string" },
+        "isPrescriptionRequired": { "type": "boolean" },
+        "genericName": { "type": "string" },
+        "image": { "type": "string" },
+        "stock": { "type": "integer" }
+      },
+      "required": ["id", "name", "price", "isPrescriptionRequired"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Medicine order details.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerId": { "type": "string" },
+        "storeId": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "pharmacist_review", "packed", "shipped", "delivered", "cancelled"] },
+        "prescriptionUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "otp": { "type": "string" }
+      },
+      "required": ["id", "customerId", "items", "totalAmount", "status"]
+    },
+    "Store": {
+      "title": "Pharmacy Store",
+      "description": "Physical store location and inventory.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "location": { "type": "object" },
+        "city": { "type": "string" },
+        "address": { "type": "string" },
+        "contact": { "type": "string" },
+        "licenseNumber": { "type": "string" }
+      },
+      "required": ["id", "name", "city"]
+    },
+    "InventoryItem": {
+      "title": "Inventory Item",
+      "description": "Stock levels of a medicine in a specific store.",
+      "type": "object",
+      "properties": {
+        "medicineId": { "type": "string" },
+        "storeId": { "type": "string" },
+        "stock": { "type": "integer" },
+        "expiryDate": { "type": "string", "format": "date" },
+        "batchNumber": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/medicines/{medicineId}": {
+      "schema": "Medicine",
+      "description": "Master medicine catalog"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Customer orders"
+    },
+    "/stores/{storeId}": {
+      "schema": "Store",
+      "description": "Pharmacy store locations"
+    },
+    "/stores/{storeId}/inventory/{medicineId}": {
+      "schema": "InventoryItem",
+      "description": "Store-specific inventory"
+    }
+  }
+}

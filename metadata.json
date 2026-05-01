@@ -1,0 +1,14 @@
+{
+  "name": "MedChain India",
+  "description": "Enterprise-grade online medicine ordering and management platform for multi-store pharmacy chains.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "AI Prescription OCR",
+    "Real-time Order Tracking",
+    "Multi-role Dashboards",
+    "Multilingual Support"
+  ]
+}
